@@ -15,8 +15,13 @@ docker compose down
 ```
 http://localhost:8080
 ```
-- ID : airflow
+- ID : admin
 - 비번 확인
 ```
     docker compose exec airflow cat /opt/airflow/simple_auth_manager_passwords.json.generated
+```
+
+- 로컬 PC(호스트 PC, 개발 PC)
+```
+!pip install apache-airflow-providers-amazon boto3>=1.35
 ```
