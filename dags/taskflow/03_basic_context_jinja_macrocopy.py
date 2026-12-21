@@ -8,7 +8,7 @@ import pendulum
 from airflow.sdk import dag,task,get_current_context
 
 # 2.wjsdurqustn
-KST = pendulum.timezone()
+KST = pendulum.timezone("Asia/Seoul")
 # 3. DAG 정의
     # 2-1. Task 정의
     # 2-2. TASL 생성
@@ -58,7 +58,7 @@ def basic_context_jinja_macro():
     #t3 = 
 
     # 3-3. TASK 의존성(수행순서)
-    t1 >> t2 >> #t3
+    t1 >> t2 #>> #t3
     pass
 
 # 4. DAG 생성
