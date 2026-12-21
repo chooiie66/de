@@ -28,14 +28,9 @@ default_args = {
 # dag를 구성하는 task ( dag를 구성하는 작은 작업 단위, n개 존재 가능 ) => 함수 내부 구성
 
 @dag(
-        dag_id      = "01_basic_bash" # 고유한 값(dag들 간에)
-        description = "bash 오퍼레이터 실행, 오퍼레이터 패턴 확인, task간 의존성" # dag 설명
         dag_id      = "01_basic_bash", # 고유한 값(dag들 간에)
         description = "bash 오퍼레이터 실행, 오퍼레이터 패턴 확인, task간 의존성", # dag 설명
        default_args=default_args, #prototype에는 없음. 없어도 상관없음. 
-        schedule    = "@daily"      # DAG 실행 스케줄, cron 표현식 구성 가능, 정의된 문자열
-        start_date  = pendulum.datetime(2026,12,20, tz="Asia/Seoul") # 현재 기준에서 과거이므로, 무조건 실행 x
-        catchup     = False         # 스케줄러 시작일 이후 누락된 스케줄을 자동 소급 실행 X
         schedule    = "@daily",    # DAG 실행 스케줄, cron 표현식 구성 가능, 정의된 문자열
         start_date  = pendulum.datetime(2026,12,20, tz="Asia/Seoul"), # 현재 기준에서 과거이므로, 무조건 실행 x
         catchup     = False,         # 스케줄러 시작일 이후 누락된 스케줄을 자동 소급 실행 X
@@ -45,12 +40,12 @@ def basic_bash():
     # 2-1. TASK 정의 - 오퍼레이터 중심 코드
     # 2-1-1. 시간 출력 task 
     t1 = BashOperator(
-        task_id = "date_print"
-        bash_command=
+        task_id = "date_print",
+        bash_command="date"
     )
     # 2-1-2. 5초간 잠시 대기 task
     t2 = BashOperator(
-        task_id="sleep"
+        task_id="sleep",
         bash_command="sleep 5"
     )
     # 2-1-3. 메시지 출력 task
