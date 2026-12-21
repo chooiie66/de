@@ -39,7 +39,13 @@ KST = pendulum.timezone("Asia/Seoul")
 # 의존성을 먼저 만들고, define 하면 된다. 3-2 -> 3-3 -> 3-1
 def mysql_etl():
     # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 x
-    create_table = SQLExecuteQueryOperator()
+    create_table = SQLExecuteQueryOperator(
+        task_id = "create_table_task",
+        conn_id = "mysql_default"
+        # dashboard에서 관리자 -> 커넥션들 -> 새 커넥션 생성 -> 커넥션ID, 커넥션 유형: mysql -> 
+        # 호스트 : mysql, 로그인 : root, 비번 : root, 포트 : 3306, 스키마 : my_datawarehouse 입력
+        mysql =  
+    )
     @task()
     def extract():
         pass
