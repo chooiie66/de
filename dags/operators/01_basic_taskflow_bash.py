@@ -1,54 +1,66 @@
 '''
-airflow 3.x task flow 중심
+airflow 1.x 오퍼레이터 중심 코드
 '''
 # 1. 모듈 가져오기
+# 시간 간격표현, 차이계산 등
 from datetime import timedelta
+# 1.x 등 하위 버전의 위치가 상이함. 현재 3.x를 설치하였으므로 이부분은 따라감.
+from airflow.sdk import dag
+# bash 실행 전용. 명령은 bash command로 지정
+from airflow.providers.standard.operators.bash import BashOperator
 import pendulum
-# 3.x 기준 dag, task를 sdk를 통해서 획득(경로)
-from airflow.sdk import dag, task
+
 
 # 2번에서 위로 올라옴. 2번 보고 와서 확인할 것.
 # 필요 시 외부에서 구성하는 변수값들
 default_args = {
-    "owner"             : "ai-cp2-07",  # 소유주 메타정보
-    "depends_on_past"   : False ,       # 이번 Dag의 실행이 이전 Dag의 실행 성공을 대기하도록 강제 X
-    "retries"           : 1,            # Task 실패 시 최초 시도 이외에 최대 1회 재시도 허용
-    "retry_delay"       : timedelta(minutes=5), # 실패 후 재시도는 5분 후에 진행
+"owner"             : "ai-cp2-07",  # 소유주 메타정보
+"depends_on_past"   : False ,       # 이번 Dag의 실행이 이전 Dag의 실행 성공을 대기하도록 강제 X
+"retries"           : 1,            # Task 실패 시 최초 시도 이외에 최대 1회 재시도 허용
+"retry_delay"       : timedelta(minutes=5), # 실패 후 재시도는 5분 후에 진행
 }
 
 
 # 2. dag 정의
+# dag 정의는 데코레이터 + `함수 정의`` 구조
+# dag는 큰 작업 단위
+# dag의 메타 정보 
+# dag를 구성하는 task ( dag를 구성하는 작은 작업 단위, n개 존재 가능 ) => 함수 내부 구성
+
 @dag(
-        dag_id      = "01_basic_taskflow_bash", # 고유한 값(dag들 간에)
-        description = "task flow 기반 구성", # dag 설명
-        default_args=default_args, 
-        schedule    = "@daily",    
-        start_date  = pendulum.datetime(2026,12,20, tz="Asia/Seoul"), 
-        catchup     = False,         
-        tags        = ["bash","basic","operator"] #DAG 검색하기 위한 태그
+        dag_id      = "01_basic_bash" # 고유한 값(dag들 간에)
+        description = "bash 오퍼레이터 실행, 오퍼레이터 패턴 확인, task간 의존성" # dag 설명
+        dag_id      = "01_basic_bash", # 고유한 값(dag들 간에)
+        description = "bash 오퍼레이터 실행, 오퍼레이터 패턴 확인, task간 의존성", # dag 설명
+       default_args=default_args, #prototype에는 없음. 없어도 상관없음. 
+        schedule    = "@daily"      # DAG 실행 스케줄, cron 표현식 구성 가능, 정의된 문자열
+        start_date  = pendulum.datetime(2026,12,20, tz="Asia/Seoul") # 현재 기준에서 과거이므로, 무조건 실행 x
+        catchup     = False         # 스케줄러 시작일 이후 누락된 스케줄을 자동 소급 실행 X
+        schedule    = "@daily",    # DAG 실행 스케줄, cron 표현식 구성 가능, 정의된 문자열
+        start_date  = pendulum.datetime(2026,12,20, tz="Asia/Seoul"), # 현재 기준에서 과거이므로, 무조건 실행 x
+        catchup     = False,         # 스케줄러 시작일 이후 누락된 스케줄을 자동 소급 실행 X
+       tags        = ["bash","basic","operator"] #DAG 검색하기 위한 태그
 )
 def basic_bash():
-    # 2-1. TASK 정의 - taskflow 사용
+    # 2-1. TASK 정의 - 오퍼레이터 중심 코드
     # 2-1-1. 시간 출력 task 
-    @task.bash
-    def date_print(task_id="date_print")        # bask operator 구성, taks 정의됨
-        return "date"
+    t1 = BashOperator(
+        task_id = "date_print"
+        bash_command=
+    )
     # 2-1-2. 5초간 잠시 대기 task
-    @task.bash(task_id="sleep")                 # 리턴값이 bash 커맨드가 되고, 종류별로 상이함
-    def sleep():
-        return "sleep 5"
+    t2 = BashOperator(
+        task_id="sleep"
+        bash_command="sleep 5"
+    )
     # 2-1-3. 메시지 출력 task
-    @task.bash(task_id="echo_print")
-    def echo_print():
-        return 'echo "hello airflow task"'
-    # 2-2. task 생성
-    t1 = date_print()
-    t2 = sleep()
-    t3 = echo_print()
-    
-    # 2-3. 의존성 부여, task 실행 순서 정의 
+    t3 = BashOperator(
+        task_id = "echo_print",
+        bash_command='echo "hello airflow task"'
+    )
+
+    # 2-2. 의존성 부여, task 실행 순서 정의 
     t1 >> t2 >> t3
-    pass
+pass
 
 # 3. @dag가 연결된 함수를 호출 -> dag 객체 생성
-bash_dag = basic_bash()
