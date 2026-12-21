@@ -11,14 +11,11 @@ import pendulum
 from airflow.sdk import dag,task, get_current_context
 # SQL 관련 오퍼레이터 획득
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
-import random
+from common.sensor import CREATE_SENSOR_TABLE,extract_rows
 
 # 2.전역변수 
-KST = pendulum.timezone("Asia/Seoul")
-# 3. DAG 정의
-    # 2-1. Task 정의
-    # 2-2. TASL 생성
-    # 2-3. TASK 의존성수행순서)
+KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
+
 
 # 3. DAG 정의
 @dag(
@@ -41,26 +38,25 @@ def mysql_etl():
     # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 x
     create_table = SQLExecuteQueryOperator(
         task_id = "create_table_task",
-        conn_id = "mysql_default"
+        conn_id = "mysql_default",
         # dashboard에서 관리자 -> 커넥션들 -> 새 커넥션 생성 -> 커넥션ID, 커넥션 유형: mysql -> 
         # 호스트 : mysql, 로그인 : root, 비번 : root, 포트 : 3306, 스키마 : my_datawarehouse 입력
-        mysql =  
+        sql =  CREATE_SENSOR_TABLE
     )
-    @task()
+    @task(task_id="extract")
     def extract():
-        pass
-    @task()
-    def transform(rows):
-        pass
-    @task()
-    def load(rows):
-        pass
-
+        return extract_rows(get_current_context())
+    # @task()
+    # def transform(rows):
+    #     pass
+    # @task()
+    # def load(rows):
+    #     pass
 
     # 3-2. TASK 생성 (하이브리드 방식, taskflow + operator)
     raw = extract()
-    processed = transform(raw)  # XCOM 사용
-    load(processed)             # Xcom 사용
+    # processed = transform(raw)  # XCOM 사용
+    # load(processed)             # Xcom 사용
 
     # 3-3. TASK 의존성(수행순서)
     # create_table >> extract() >> transform() >> load()
@@ -68,4 +64,4 @@ def mysql_etl():
     pass
 
 # 4. DAG 생성
-basic_branching()
+mysql_etl()

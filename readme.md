@@ -34,3 +34,33 @@ http://localhost:8080
         - `task flow` 중심으로 오퍼레이터 구성 @task 등장, 하이브리드(@task, 오퍼레이터)   => task 생성
     - airflow 3.x : 
         - task flow `SDK` 중심으로 api 개편, 진입로 일원화됨, 하이브리드(@task, 오퍼레이터) => task 생성
+
+# mysql 접속 후 확인
+```
+mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use my_datawarehouse;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> show tables;
++----------------------------+
+| Tables_in_my_datawarehouse |
++----------------------------+
+| sensor_readings            |
++----------------------------+
+1 row in set (0.00 sec)
+```
