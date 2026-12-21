@@ -39,10 +39,26 @@ KST = pendulum.timezone("Asia/Seoul")
 # 의존성을 먼저 만들고, define 하면 된다. 3-2 -> 3-3 -> 3-1
 def mysql_etl():
     # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 x
+    create_table = SQLExecuteQueryOperator()
+    @task()
+    def extract():
+        pass
+    @task()
+    def transform(rows):
+        pass
+    @task()
+    def load(rows):
+        pass
+
 
     # 3-2. TASK 생성 (하이브리드 방식, taskflow + operator)
+    raw = extract()
+    processed = transform(raw)  # XCOM 사용
+    load(processed)             # Xcom 사용
 
     # 3-3. TASK 의존성(수행순서)
+    # create_table >> extract() >> transform() >> load()
+    create_table >> raw
     pass
 
 # 4. DAG 생성
