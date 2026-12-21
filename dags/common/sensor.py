@@ -23,7 +23,7 @@ def extract_rows(context):
     # 논리 날짜 없으면 dag_run 시작일 시간 
     base = context.get("logical_date") or context["dag_run"].start_date
     # 기준시간 => UTC 변환 => MYSQL용 DATETIME 문자열 포맷팅
-    timestamp = base.astimezone(timezone).strftime("%Y-%m-%d %H:%M:%S")
+    timestamp = base.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
     # 더미데이터 (팩토리 내 3개 센서 데이터를 한번에 구성 -> 반환, 더미)
     # 섭씨 데이터만 구성 => transform에서 화씨 데이터를 처리 
     rows = [
