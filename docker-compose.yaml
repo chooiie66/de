@@ -28,16 +28,18 @@ services:
       # 바인드 마운트 (호스트 pc와 공유, dag의 위치 공유)
       - ./dags:/opt/airflow/dags:ro
 
+  # MYSQL 추가 (연습용)
   mysql:
     image: mysql:8.0
     container_name: airflow-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD:  root
       MYSQL_DATABASE: my_datawarehouse
     ports:
       - "3306:3306"
-    volums:
+    volumes:
       - mysql-db-volume:/var/lib/mysql
 
 volumes:
   airflow-data:
+  mysql-db-volume:
