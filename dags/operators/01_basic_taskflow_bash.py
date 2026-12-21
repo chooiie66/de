@@ -30,11 +30,17 @@ default_args = {
 def basic_bash():
     # 2-1. TASK 정의 - taskflow 사용
     # 2-1-1. 시간 출력 task 
-    
+    @task.bash
+    def date_print(task_id="date_print")        # bask operator 구성, taks 정의됨
+        return "date"
     # 2-1-2. 5초간 잠시 대기 task
-    
+    @task.bash(task_id="sleep")                 # 리턴값이 bash 커맨드가 되고, 종류별로 상이함
+    def sleep():
+        return "sleep 5"
     # 2-1-3. 메시지 출력 task
-    
+    @task.bash(task_id="echo_print")
+    def echo_print():
+        return 'echo "hello airflow task"'
     # 2-2. task 생성
     t1 = date_print()
     t2 = sleep()
