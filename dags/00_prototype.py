@@ -1,6 +1,7 @@
 # 1. 모듈 가져오기
 from airflow.sdk import dag,task
 import pendulum
+
 # 2. dag 정의
 @dag(
     dag_id = "prototype_dag",
