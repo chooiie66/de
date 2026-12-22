@@ -51,7 +51,7 @@ def transform_rows(rows):
     # 공식 : 화씨 : (섭시 * 1.8) + 32
     for row in rows:
         # 데이터 1개 추출
-        row["temperature"] = (row["temperature_c"] * 1.8) + 32
+        row["temperature_f"] = (row["temperature_c"] * 1.8) + 32
     return rows
 
 def load_rows(rows):
@@ -77,7 +77,7 @@ def load_rows(rows):
         # c,f 변수를 추출한 이유는 2곳 이상 사용되기 때문
         c = float(row["temperature_c"])
         f = float(row["temperature_f"])
-        hook.run(sql, parameter= (row["sensor_id"],row["timestamp"], c,f,c,f))
+        hook.run(sql, parameters= (row["sensor_id"],row["timestamp"], c,f,c,f))
 
     # 5. 로그 출력 ( 예외처리, 실제 처리된 개수 조회 등등 모두 조회했음)
     print(f"load 처리 완료 : {len(rows)}건 처리")
@@ -86,13 +86,19 @@ def load_rows(rows):
 # 경로 구성 등 관리 전문 라이브러리 사용
 from pathlib import Path
 
-# 데이터 저장위치 지정, 컨테이너를 고려해 위치 지정 -> host PC와 공유하여 놀출됨
-DATA_DIR = Path()
+# 데이터 저장위치 지정, 컨테이너를 고려해 위치 지정 -> host PC와 공유하여 노출됨(설정 x)
+DATA_DIR = Path("/opt/airflow/data")    # data 폴더가 없으면 생성됨(즉시, 파일 생성시 생성되거나)
 
 # [{},{},..] => json 파일 저장
 
 # 데이터 저장위치 지정
 
-def save_json( rows ):
-    # 임시 경로 반환
-    return "경로"
+def save_json( rows, context ):
+    # 저장 경로 구성 (dag 별, run_id 별로 관리하도록 구성)
+    path = DATA_DIR / context["dag"].dag_id / context["run_id"] / "sensor.json"
+    # 디렉토리 구성
+    path.parent.mkdir(parents=True,exist_ok=True)
+    # 파일 생성
+    path.write_text(json.dumps(), encoding="utf-8")
+    # 경로 반환
+    return str(path)
