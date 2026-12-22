@@ -37,14 +37,9 @@ def multi_dag_3_load():
     def load():
         # csv_path 획득
         contxt = get_current_context()
-        cas_path = context[
-        create_table = SQLExecuteQueryOperator9
-        task_id = "create_table_task",
-        conn_id = "mysql_default",
-        sql = "CRREATE_SENSOR_TABLE"0
-        ]
+        cas_path = context['dag_run'].conf['csv_path']
         # 저장
-        load_Csv(csv_path)
+        load_csv(csv_path)
 
     create_table >> load()
 
