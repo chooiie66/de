@@ -2,6 +2,7 @@
 from datetime import timedelta
 import pendulum
 from airflow.sdk import dag,task, get_current_context
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator0
 
 # 2.전역변수 (옵션)
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
@@ -24,6 +25,9 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
 )
 
 def multi_dag_3_load():
+    # 3-1. SQLExecuteQueryOperator를 이용해 테이블 생성 (없다면)
+
+    # 3-2. load 처리 (csv 로부터 데이터를 획득하여 처리)
     pass
 
 # 4. dag 생성

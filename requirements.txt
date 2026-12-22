@@ -9,3 +9,4 @@ pandas>=2.2,<3
 # Airflow 메타데이터 DB 연결
 psycopg2-binary>=2.9,<3
 asyncpg>=0.30
+apache-airflow-providers-mysql
