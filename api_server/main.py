@@ -47,8 +47,17 @@ class ResData(BaseModel):
 def home():
     return {"msg":"AI 신용평가 서비스 "} # 응답은 dict -> 자동으로 직렬화 -> 문자열 -> json
 
+'''
+가상공식
+credit_score = min( 난수(300, 600) + 사전반영식, 990)
+사전반영식 = (소득//1000) * 100
+grade = credit_score 950점 이상 S급, 900점 이상 A, 600 이상 B, 나머지 C
+'''
+
+
 @app.post("/predict", response_model=List[ResData]) #응답 구조, url, method 정의됨
 def predict( users:List[ReqData]): # 요청 구조 정의됨
+    # 실습 1, 2, 3을 구현하시오. 
     # 1. 평가 결과를 담을 그릇(버퍼, list) 준비
     # 2. 고객 정보 하나씩 꺼내서 평가 -> 반복 -> for 
         # 2-1. 고객 1명 정보에 대한 평가 진행 -> 임의의 공식 제공
