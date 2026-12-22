@@ -23,7 +23,7 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
      schedule       = "@daily",
      start_date     = pendulum.datetime(2026, 12, 20, tz=KST),
      catchup        = False,
-     tags           = ["multi-dag","etl"] # 수정
+     tags           = ["api","etl"] # 수정
 )
 
 def api_server_used():
@@ -44,8 +44,7 @@ def api_server_used():
     # 4. 해당 내용을 고객 테이블에 업데이트 -> 고객 신용평가 점수 신규 적용/업데이트 반영
     @task(task_id="load_user_task")
     def load_user_task( results ):
-        
-
+        pass
     # 5. task 생성
     init = init_table_insert_user_task()
     users = extract_user_task()
