@@ -97,7 +97,7 @@ def load( results ):
             )
             # [ (값, 값, 값), (),... ]
             params = [
-                (user.credit_score, user.grade, user.user_id)
+                (user["credit_score"], user["grade"], user["user_id"])
                 for user in results
             ]
             cursor.executemany(sql, params)
