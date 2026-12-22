@@ -13,10 +13,6 @@ import random
 
 # 2.전역변수 
 KST = pendulum.timezone("Asia/Seoul")
-# 3. DAG 정의
-    # 2-1. Task 정의
-    # 2-2. TASL 생성
-    # 2-3. TASK 의존성수행순서)
 
 # 3. DAG 정의
 @dag(

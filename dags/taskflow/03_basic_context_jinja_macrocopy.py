@@ -25,13 +25,11 @@ KST = pendulum.timezone("Asia/Seoul")
      catchup        = False,
      tags           = ["jinja", "macro", "context"] # 수정
 )
-
-
 def basic_context_jinja_macro():
     # 3-1. TASK 정의
     # jinja : flask|django|fastapi의 템플릿엔진, LLM프럼프트, {% 수행문 %}, {{ 값 }}
+    
     @task.bash(task_id="jinja_used_task")
-
     def jinja_used():
         # 활성화 : DAG을 ON시키는 상황에서 자동 실행된 결과물 -> ds오차 있음
         # 트리거 실행 : ds는 실제 실행(수행)시간으로 반영
