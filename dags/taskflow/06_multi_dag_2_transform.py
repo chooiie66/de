@@ -1,3 +1,18 @@
+'''
+# 첫번째 TI의 xcom 값
+/opt/airflow/data/06_multi_dag_1_extract/manual__2026-12-22T04:16:49.432766+00:00/sensor.csv
+
+# 결과 확인( 도커 내에서 저장된 파일 체크)
+(airflow)cat /opt/airflow/data/06_multi_dag_1_extract/manual__2026-12-22T04:16:49.432766+00:00/sensor.csv
+
+sensor_id,timestamp, temperature_c, temperature_f
+oven-sensor-01, 2026-12-22 04:20:55, 150.0, 302.0
+oven-sensor-02, 2026-12-22 04:20:55 , 145.0, 293.0
+
+'''
+
+
+
 # 1. 모듈
 from datetime import timedelta
 import pendulum

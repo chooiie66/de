@@ -122,8 +122,12 @@ def json_to_csv( json_path ):
     pd.DataFrame( rows, columns=COLS).to_csv(csv_path,index=False)
     #print(df) 
 
-    # 4. csv 저장 
+def load_csv( csv_path ):
+    # csv->df->list[dict]
+    rows = pd.read_csv( Path(csv_path) ).to_dict("records")
+    # 디비 저장
+    load_rows( rows )
 
-    # 5. csv 경로 반환
+    # 4. csv 저장 반환
     return str(csv_path)
-    pass
+
