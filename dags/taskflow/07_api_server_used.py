@@ -32,7 +32,7 @@ def api_server_used():
     @task(task_id="init_table_insert_user_task")
     def init_table_insert_user_task():
         init()
-        pass
+
     # 2. 조건에 해당되는 고객 데이터 획득 -> 고객 정보 xcom 게시
     @task(task_id="extract_user_task")
     def extract_user_task():
@@ -47,15 +47,15 @@ def api_server_used():
     @task(task_id="load_user_task")
     def load_user_task( results ):
         load( results )
-        
+
     # 5. task 생성
-    init = init_table_insert_user_task()
+    created = init_table_insert_user_task()
     users = extract_user_task()
     results = transform_user_task( users )
     load_user_task( results )
 
     # 6. 의존성, xcom을 사용하는 특성 활용
-    init >> users
+    created >> users
 
 # 4. Dag 생성
 api_server_used()
