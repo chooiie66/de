@@ -3,8 +3,8 @@ from datetime import timedelta
 import pendulum
 from airflow.sdk import dag,task, get_current_context
 from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
-from common.sensor import transform_rows
-
+from common.sensor import transform_rows,json_to_csv
+import json
 # 2.전역변수 (옵션)
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
 
@@ -30,11 +30,13 @@ def multi_dag_2_transform():
 
     @task(task_id="transform")
     def transform( ):
-        # 1. conf로 전달된 내용 획득
+        # 1. conf로 전달된 내용 획득 (context 획득 -> dag_run 값 획득 -> .conf["키"])
+        context = get_current_context()
+        json_path = context['dag_run'].conf['json_path']
+        print(f" DAG1의 결과물이 저장된 경로 : {json_path}")
 
         # 2. 해당 경로에서 파일을 읽어서 로드 (json -> list[dict])
-        # 획득한 데이터를 변환처리(전처리) -> 화씨데이터 구성
-        # return transform_rows(rows)
+        json_to_csv(json_path)
 
         # 3. 획득한 데이터를 변환처리(전처리) -> 화씨 데이터 구성
         # return transform_rows(rows)
