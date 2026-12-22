@@ -69,10 +69,11 @@ def predict( users:List[ReqData]): # 요청 구조 정의됨
         # 참 일때값 if 조건식 else 거짓일때 값 ? 참:거짓
         grade = "S" if credit_Score >= 980 else "A" if credit_Score >=900 else "B" if credit_Score >=600 else "C"
         # 2-2. 고객 평가 결과를 기반으로 응답 데이터 구성 및 그릇에 추가
-        results.append(ReqData(
-             user_id= guest.user_id,
-             credit_score=credit_Score,
-             grade=grade
-        ))
+        results.append({
+            "user_id": user.user_id, 
+            "credit_score" : credit_Score,
+            "grade" : grade
+        })
     # 3. 응답([{},{}, ...] -> 문자열: 객체 직렬화 )
     return results
+# https://localhost:8000/docs 접속 ==> 테스트 진행
