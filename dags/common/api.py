@@ -62,7 +62,8 @@ def init() :
 # select * from demo_credit_users limit 3;
 def extract():
     hook = MySqlHook(mysql_conn_id = MYSQL_CONN_ID)
-    hook. get_records("select * from demo_credit_users limit 3;")
+    # 쿼리 결과물 [{},{}, ...] 이면 베스트, 설정하거나 컨버전하거나.
+    rows= list(hook.get_records("select * from demo_credit_users limit 3;"))
     print(rows)
     return rows
 
