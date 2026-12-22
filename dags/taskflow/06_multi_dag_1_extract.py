@@ -3,7 +3,7 @@ from datetime import timedelta
 import pendulum
 from airflow.sdk import dag,task, get_current_context
 # 다른 dag 구동을 위한 오퍼레이터 가져오기
-from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator0
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 from common.sensor import extract_rows, save_json
 
 # 2.전역변수 (옵션)
@@ -37,6 +37,23 @@ def multi_dag_1_extract():
         path = save_json(rows,c)
         # 저장 경로 xcom 등록
         return path
+
+    json_path = extract()       # 원래 extract() 였지만, 2군데 이상 사용하므로 위에서 바꿨다.
+    # 3-2. TriggerDagRunOperator를 이용해 다음 DAG 기동
+    trigger = TriggerDagRunOperator(
+        task_id = "trigger_transform",
+        trigger_dag_id = "06_multi_dag_2_transform",    # 2번 DAG 구동하겠다 지정
+        conf = {"json_path" : json_path},                # DAG 구동 시 전달할 데이터 구성
+        trigger_run_id="from__{{ run_id }}",         # 누가 2번 dag를 가동시키는지 트리거 원인(시작) id 
+        skip_when_already_exists=True,              # 위에서 설정한 run_id가 이미 존재하면 생략.
+        logical_date=None,                          # 별도의 논리적 날짜 세팅 X (run_id에 이미 존재)
+        fail_when_dag_is_paused=True,               # 대상 Dag (2번)이 pause 상태면 오류로 처리
+        wait_for_completion=False                   # DAG가 완료될 때까지 대기 보장 X
+    )
+
+    # 3-3. 의존성(수행순서)
+    json_path >> trigger
+
     pass
 
 # 4. DAG생성
