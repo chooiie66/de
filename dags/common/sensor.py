@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
 """
 
 from datetime import timezone
+import pandas as pd
+
 # Extract 전용 함수
 def extract_rows(context):
     # 편의상 센서기기에서 발생한ㅅ ㅣ간으로 세팅 x => 실습상 task 가동 시간으로 임의 설정용(연습)
@@ -88,6 +90,7 @@ from pathlib import Path
 import json
 # 데이터 저장위치 지정, 컨테이너를 고려해 위치 지정 -> host PC와 공유하여 노출됨(설정 x)
 DATA_DIR = Path("/opt/airflow/data")    # data 폴더가 없으면 생성됨(즉시, 파일 생성시 생성되거나)
+COLS = ["sensor_id","timestamp","temperature_c","temperature_f"]
 
 # [{},{},..] => json 파일 저장
 
@@ -104,9 +107,16 @@ def save_json( rows, context ):
     return str(path)
 
 def json_to_csv( json_path ):
+    json_path = Path(json_path)
     # 1. json_path 경로에 있는 json 파일을 로드 -=> list[dict]
+    rows = json.loads( json_path.read_text )
     # 2. transform_rows() 처리 : 화씨 세팅
+    rows = transform_rows( rows )
     # 3. df로 구성
+    pd.DataFrame( rows, columns=COLS)
+    print(df) 
+    
     # 4. csv 저장
     # 5. csv 경로 반환
+    return "csv 경로"
     pass
