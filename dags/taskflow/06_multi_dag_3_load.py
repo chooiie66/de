@@ -36,8 +36,8 @@ def multi_dag_3_load():
     @task(task_id= "load")
     def load():
         # csv_path 획득
-        contxt = get_current_context()
-        cas_path = context['dag_run'].conf['csv_path']
+        context = get_current_context()
+        cas_path = context["dag_run"].conf["csv_path"]
         # 저장
         load_csv(csv_path)
 
