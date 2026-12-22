@@ -59,8 +59,20 @@ grade = credit_score 950점 이상 S급, 900점 이상 A, 600 이상 B, 나머�
 def predict( users:List[ReqData]): # 요청 구조 정의됨
     # 실습 1, 2, 3을 구현하시오. 
     # 1. 평가 결과를 담을 그릇(버퍼, list) 준비
+    results = list()
     # 2. 고객 정보 하나씩 꺼내서 평가 -> 반복 -> for 
+        # - 고객 정보를 꺼냄.
+    for user in users:
         # 2-1. 고객 1명 정보에 대한 평가 진행 -> 임의의 공식 제공
+        사전반영식 = (user.income//1000) * 10
+        credit_Score = min(random.randint(300,600) + 사전반영식, 990)
+        # 참 일때값 if 조건식 else 거짓일때 값 ? 참:거짓
+        grade = "S" if credit_Score >= 980 else "A" if credit_Score >=900 else "B" if credit_Score >=600 else "C"
         # 2-2. 고객 평가 결과를 기반으로 응답 데이터 구성 및 그릇에 추가
-    
+        results.append(ReqData(
+             user_id= guest.user_id,
+             credit_score=credit_Score,
+             grade=grade
+        ))
     # 3. 응답([{},{}, ...] -> 문자열: 객체 직렬화 )
+    return results
