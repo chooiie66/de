@@ -2,7 +2,7 @@
 from datetime import timedelta
 import pendulum
 from airflow.sdk import dag,task, get_current_context
-from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator0
+from airflow.providers.standard.operators.trigger_dagrun import TriggerDagRunOperator
 
 # 2.전역변수 (옵션)
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
