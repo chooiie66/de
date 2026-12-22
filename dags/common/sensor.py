@@ -122,6 +122,9 @@ def json_to_csv( json_path ):
     pd.DataFrame( rows, columns=COLS).to_csv(csv_path,index=False)
     #print(df) 
 
+    # 4. csv 경로 반환
+    return str(csv_path)
+
 def load_csv( csv_path ):
     # csv->df->list[dict]
     rows = pd.read_csv( Path(csv_path) ).to_dict("records")

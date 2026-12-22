@@ -32,12 +32,13 @@ def multi_dag_3_load():
         conn_id = "mysql_default",
         sql =  CREATE_SENSOR_TABLE
     )
+
     # 3-2. load 처리 (csv 로부터 데이터를 획득하여 처리)
     @task(task_id= "load")
     def load():
         # csv_path 획득
         context = get_current_context()
-        cas_path = context["dag_run"].conf["csv_path"]
+        csv_path = context["dag_run"].conf["csv_path"]
         # 저장
         load_csv(csv_path)
 
