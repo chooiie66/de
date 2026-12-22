@@ -72,7 +72,7 @@ def load_rows(rows):
     hook = MySqlHook(mysql_conn_id = "mysql_default")
 
     # 4. 데이터 삽입(db에 적재, 단순하게 구성, 3번 처리)
-    for rows in rows:
+    for row in rows:
         # 보수적으로 값을 float( ) 타입 변환 처리
         # c,f 변수를 추출한 이유는 2곳 이상 사용되기 때문
         c = float(row["temperature_c"])
@@ -83,5 +83,16 @@ def load_rows(rows):
     print(f"load 처리 완료 : {len(rows)}건 처리")
     pass
 
+# 경로 구성 등 관리 전문 라이브러리 사용
+from pathlib import Path
+
+# 데이터 저장위치 지정, 컨테이너를 고려해 위치 지정 -> host PC와 공유하여 놀출됨
+DATA_DIR = Path()
+
+# [{},{},..] => json 파일 저장
+
+# 데이터 저장위치 지정
+
 def save_json( rows ):
-    pass
+    # 임시 경로 반환
+    return "경로"
