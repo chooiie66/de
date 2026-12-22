@@ -10,7 +10,6 @@ from airflow.sdk import dag
 from airflow.providers.standard.operators.bash import BashOperator
 import pendulum
 
-
 # 2번에서 위로 올라옴. 2번 보고 와서 확인할 것.
 # 필요 시 외부에서 구성하는 변수값들
 default_args = {
@@ -22,7 +21,7 @@ default_args = {
 
 
 # 2. dag 정의
-# dag 정의는 데코레이터 + `함수 정의`` 구조
+# dag 정의는 데코레이터 + `함수 정의` 구조
 # dag는 큰 작업 단위
 # dag의 메타 정보 
 # dag를 구성하는 task ( dag를 구성하는 작은 작업 단위, n개 존재 가능 ) => 함수 내부 구성
@@ -59,3 +58,4 @@ def basic_bash():
 pass
 
 # 3. @dag가 연결된 함수를 호출 -> dag 객체 생성
+basic_bash()

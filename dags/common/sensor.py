@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS sensor_readings (
 from datetime import timezone
 # Extract 전용 함수
 def extract_rows(context):
+    # 편의상 센서기기에서 발생한ㅅ ㅣ간으로 세팅 x => 실습상 task 가동 시간으로 임의 설정용(연습)
     # 센서 데이터를 수집한 시간을 ti의 실행시간 등 활용
     # 논리 날짜 없으면 dag_run 시작일 시간 
     base = context.get("logical_date") or context["dag_run"].start_date
@@ -44,3 +45,38 @@ def extract_rows(context):
         }
     ]
     return rows
+
+def transform_rows(rows):
+    # 섭씨 온도 값 => 공식 => 화씨 온도값 계산 후 세팅
+    # 공식 : 화씨 : (섭시 * 1.8) + 32
+    for row in rows:
+        # 데이터 1개 추출
+        row["temperature"] = (row["temperature_c"] * 1.8) + 32
+    return rows
+
+def load_rows(rows):
+    # 데이터 insert 처리 (airflow에서 진행)
+    # 1. 모듈 가져ㅗ오기
+    from airflow.providers.mysql.hooks.mysql import MySqlHook
+    # 2. sql 구성
+    # 짧은 시간에 중복데이터(키, 기준)가 발생 시 나중 ㅔ이터로 업
+    sql = """
+        insert into sensor_readings
+            (sensor_id, timestamp, temperature_c, temperature_f)
+        values (%s,%s,%s,%s)
+        on duplicate key update temperature_c=%s, temperature_f = %s
+    """
+    # 3. 훅 준비
+    hook = MySqlHook(mysql_conn_id = "mysql_default")
+
+    # 4. 데이터 삽입(db에 적재, 단순하게 구성, 3번 처리)
+    for rows in rows:
+        # 보수적으로 값을 float( ) 타입 변환 처리
+        # c,f 변수를 추출한 이유는 2곳 이상 사용되기 때문
+        c = row["temperature_c"]
+        f = row["temperature_f"]
+        hook.run(sql, parameter= (row[""],row[""], c,f,c,f))
+
+    # 5. 로그 출력 ( 예외처리, 실제 처리된 개수 조회 등등 모두 조회했음)
+    print(f"load 처리 완료 : {len(rows)}건 처리")
+    pass

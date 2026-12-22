@@ -11,9 +11,9 @@ import pendulum
 from airflow.sdk import dag,task, get_current_context
 # SQL 관련 오퍼레이터 획득
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
-from common.sensor import CREATE_SENSOR_TABLE,extract_rows
+from common.sensor import CREATE_SENSOR_TABLE,extract_rows, transform_rows, load_rows
 
-# 2.전역변수 
+# 2.전역변수 (옵션)
 KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
 
 
@@ -46,21 +46,23 @@ def mysql_etl():
     @task(task_id="extract")
     def extract():
         return extract_rows(get_current_context())
-    # @task()
-    # def transform(rows):
-    #     pass
-    # @task()
-    # def load(rows):
-    #     pass
+    
+    @task(task_id="transform")
+    def transform(rows):
+        return transform_rows( rows )
+
+    @task(task_id="load")
+    def load(rows):
+        load_rows(rows)
 
     # 3-2. TASK 생성 (하이브리드 방식, taskflow + operator)
     raw = extract()
-    # processed = transform(raw)  # XCOM 사용
-    # load(processed)             # Xcom 사용
+    processed = transform(raw)  # XCOM 사용
+    load(processed)             # Xcom 사용
 
     # 3-3. TASK 의존성(수행순서)
     # create_table >> extract() >> transform() >> load()
-    create_table >> raw
+    create_table >> raw 
     pass
 
 # 4. DAG 생성
