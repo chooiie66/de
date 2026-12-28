@@ -13,33 +13,33 @@ resource "aws_internet_gateway" "public" {
   vpc_id = aws_vpc.main.id
 }
 resource "aws_subnet" "public" {
-  vpc_id= aws_vpc.main.id
-  count = length(var.public_subnet_cidrs)           # 2개 
-  availability_zone       = .value.az
-
-  for_each                = local.public_subnets
+    vpc_id= aws_vpc.main.id
+    count = length(var.public_subnet_cidrs)           # 2개 
+    availability_zone       = local.availability_zones[count.index]
+    cidr_block              = each.value.cidr[count.index]
   
-  cidr_block              = each.value.cidr
   map_public_ip_on_launch = true # public
   tags = {
-    Name = "${local.cluster_name}-public-${upper(each.key)}"
+    Name = "${var.project_name}-public-${count.index+1}"
     # 커스텀 태그 표시 -> 쿠버네티스 식별
     "kubernetes.io/role/alb" = "1"
   }
 }
+
 resource "aws_route_table" "public" {
   tags = {
-    Name = "${local.cluster_name}-public-rt"
+    Name = "${var.project_name}-public-rt"
   }
-  vpc_id = aws_vpc.main.id
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_internet_gateway.public.id
-  }
+    vpc_id = aws_vpc.main.id
+    # 어디서 들어오던 트레픽을 IGW에 전달
+    route {
+        cidr_block="0.0.0.0/0"
+        gateway_id = aws_internet_gateway.public.id
+    }
 }
+
 resource "aws_route_table_association" "public" {
-  # public 서브넷이 az 지원으로 2개로 변경되었음 -> 대응
-  for_each       = aws_subnet.public # 동적으로 2개 생성되어 있음
-  subnet_id      = each.value.id     # 서브넷은 각각(a,c)
-  route_table_id = aws_route_table.public.id
+    count = length(aws_subnet.public)
+    subnet_id      = aws_subnet.public[count.index].id   
+    route_table_id = aws_route_table.public.id
 }
