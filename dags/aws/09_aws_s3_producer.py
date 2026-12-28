@@ -18,7 +18,8 @@ from common import AWS_CONN_ID, BUCKET_NAME
 # 2. 전역변수
 KST = pendulum.timezone("Asia/Seoul")   # 한국 표준시
 
-# aws 관련 상수 정의UPLOAD_FILE_NAME = "sensor_data.csv"         # 업로드 파일명
+# aws 관련 상수 정의
+UPLOAD_FILE_NAME = "sensor_data.csv"         # 업로드 파일명
 LOCAL_PATH = f"/opt/airflow/dags/data/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실경로
 
 # 3. DAG 정의
