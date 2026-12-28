@@ -18,14 +18,14 @@ variable "vpc_cidr" {
 }
 
 variable "public_subnet_cidrs" {
-    # 대부분 리전은 AZ가 최소 2개 ~ 4개
-  default     = ["10.20.1.0/24","10.20.2.0/24"]
+  # 대부분 리전은 AZ가 최소 2개 ~ 4개
+  default     = ["10.20.1.0/24", "10.20.2.0/24"]
   description = "AZ 가용영역 2개로 지정"
   type        = list(string)
 }
 
-variable "log_retention_days"{
-  default = 7
-  type = number
+variable "log_retention_days" {
+  default     = 7
+  type        = number
   description = "로그 저장 기간. 이후 자동 삭제"
 }

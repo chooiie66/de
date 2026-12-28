@@ -3,13 +3,13 @@ provider "aws" {
 
   default_tags {
     tags = {
-        Project = var.project_name
-        ManageBy = "Terraform"
+      Project  = var.project_name
+      ManageBy = "Terraform"
     }
   }
 }
 
 # 가용 영역 조회
 data "aws_availability_zones" "available" {
-    state = "available"
+  state = "available"
 }
