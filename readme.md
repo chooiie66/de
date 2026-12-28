@@ -64,3 +64,7 @@ mysql> show tables;
 +----------------------------+
 1 row in set (0.00 sec)
 ```
+
+
+# AWS 연동
+- airflow 
