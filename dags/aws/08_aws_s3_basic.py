@@ -16,11 +16,29 @@ KST = pendulum.timezone("Asia/Seoul")   # 한국 표준시
 
 # aws 관련 상수 정의
 AWS_CONN_ID = "aws_default"             # airflow에서 aws 연동 시 필요한 커넥션 정보
-BUCKET_NAME = "ai-cp2-07"               # 대상 s3내 버킷(글로벌 네임스페이스 이므로 고유한 이름)
+BUCKET_NAME = "ai-cp2-07-bk"               # 대상 s3내 버킷(글로벌 네임스페이스 이므로 고유한 이름)
 UPLOAD_FILE_NAME = "costs.csv"         # 업로드 파일명
+LOCAL_PATH = f"/opt/airflow/dags/data/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실경로
 # 3. DAG 정의
+@dag(
+     dag_id         = "08_aws_s3_basic"                   # 수정
+     description    = "s3 버킷에 파일 업로드 및 액세스"     # 수정
+     default_args   = {
+        "owner"             : "ai-cp2-07",
+        "depends_on_past"   : False,  
+        "retries"           : 1,          
+        "retry_delay"       : timedelta(minutes=1),
+     },
+     schedule       = "@daily",
+     start_date     = pendulum.datetime(2026, 12, 20, tz=KST),
+     catchup        = False,
+     tags           = ["S3","AWS"]                       # 수정
+)
+def aws_s3_basic():
     # 3-1. TASK 정의
     # 3-2. TASK 생성
     # 3-3. 의존성
+    pass
 
 # 4. DAG 객체 생성
+aws_s3_basic()
