@@ -16,7 +16,8 @@ KST = pendulum.timezone("Asia/Seoul")   # 한국 표준시
 
 # aws 관련 상수 정의
 AWS_CONN_ID = "aws_default"             # airflow에서 aws 연동 시 필요한 커넥션 정보
-
+BUCKET_NAME = "ai-cp2-07"               # 대상 s3내 버킷(글로벌 네임스페이스 이므로 고유한 이름)
+UPLOAD_FILE_NAME = "costs.csv"         # 업로드 파일명
 # 3. DAG 정의
     # 3-1. TASK 정의
     # 3-2. TASK 생성
