@@ -149,4 +149,17 @@ mysql> show tables;
     - 이른 트래픽은 2배 3배 등 설정해 가중 처리 필요
 
 ## 오염 데이터
-- 비율 지정 => 3% 비율로 생산 등 
+- 비율 지정=> 3% 비율로 생산등 구성 가능
+- 오염 유형
+```
+missing_field
+null_required
+wrong_type
+invalid_timestamp
+numeric_outlier
+invalid_enum
+negative_latency
+duplicate
+malformed_json
+...
+```
