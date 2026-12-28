@@ -21,8 +21,8 @@ UPLOAD_FILE_NAME = "costs.csv"         # 업로드 파일명
 LOCAL_PATH = f"/opt/airflow/dags/data/{UPLOAD_FILE_NAME}" # 컨테이너 내부 파일 실경로
 # 3. DAG 정의
 @dag(
-     dag_id         = "08_aws_s3_basic"                   # 수정
-     description    = "s3 버킷에 파일 업로드 및 액세스"     # 수정
+     dag_id         = "08_aws_s3_basic"  ,                 # 수정
+     description    = "s3 버킷에 파일 업로드 및 액세스",    # 수정
      default_args   = {
         "owner"             : "ai-cp2-07",
         "depends_on_past"   : False,  
@@ -36,11 +36,26 @@ LOCAL_PATH = f"/opt/airflow/dags/data/{UPLOAD_FILE_NAME}" # 컨테이너 내부 
 )
 def aws_s3_basic():
     # 3-1. 오퍼레이터 형 TASK 생성
-    upload_to_s3 = LocalFilesystemToS3Operator()
+    upload_to_s3 = LocalFilesystemToS3Operator(
+        task_id="upload_to_s3",      # task 고유 ID
+        filename = LOCAL_PATH,      # 업로드할 로컬 파일 경로
+        dest_bucket = BUCKET_NAME,  # 저장할 버킷 위치
+        dest_key = "bronze/"+UPLOAD_FILE_NAME,# 저장된 객체간 고유한 키 
+        aws_conn_id = AWS_CONN_ID,  # aws 연결 커넥션 정보
+        replace = True              # 동일 객체가 존재하면 덮어쓰기
+    )
 
     # 3-2. TASK flow 스타일 task 선언
     @task
     def check_s3():
+        # 실제 업로드 되었는지 체크
+        hook = S3Hook(aws_conn_id=AWS_CONN_ID) # S3 연결 객체 생성
+        # 체크 (실제 존재하는 가)
+        result = hook.check_for_key(key="bronze/"+UPLOAD_FILE_NAME,bucket_name=BUCKET_NAME)
+        # 체크 결과별로 처리
+        if not result:
+            # task 작업 실패 처리
+            raise FileNotFoundError("파일 업로드 실패")
         pass
 
     # 3-3. 의존성
