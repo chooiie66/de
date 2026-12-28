@@ -67,4 +67,8 @@ mysql> show tables;
 
 
 # AWS 연동
-- airflow 
+- airflow 대시보드 > 홈 > 관리자 > + 커넥션 추가 > 
+    ![alt text](image.png)
+- 추가 필드 
+```
+    {"region_name":"ap-northeast-2"}
