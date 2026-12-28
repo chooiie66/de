@@ -155,4 +155,4 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 - logs.tf           : cloudwatch에 로그 그룹을 생성해 저장(추후 데이터 파이프라인 구성 시 제외) -> 모니터링
 - ecr.tf            : 로그 생성기를 가진 이미지(도커로 생성) 저장하는 저장소
 - ecs.tf            : 클러스터를 구성, 이미지 가져와서 컨테이너가 구동되는 실행 환경(fargate) 제공 -> 1회성 (서버리스, 상시 운영 X -> 비용 저렴)
-- output.tf
+- output.tf         : 각종 정보 출력
