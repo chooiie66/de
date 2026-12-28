@@ -14,9 +14,9 @@ resource "aws_internet_gateway" "public" {
 }
 resource "aws_subnet" "public" {
     vpc_id= aws_vpc.main.id
-    count = length(var.public_subnet_cidrs)           # 2개 
-    availability_zone       = local.availability_zones[count.index]
-    cidr_block              = each.value.cidr[count.index]
+  count             = length(var.public_subnet_cidrs) # 2개  
+  availability_zone = local.availability_zones[count.index]
+  cidr_block        = var.public_subnet_cidrs[count.index]
   
   map_public_ip_on_launch = true # public
   tags = {
