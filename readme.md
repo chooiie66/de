@@ -189,4 +189,7 @@ File/Batch         AWS Stream       Event Stream
                   │
     Athena / OpenSearch / BI   <- 데이터를 필요로 하는 고객에게 전달
 ```
+- 간략
+```
+Fargate(Python + ecs 등) -> Kinesis -> firehose -> S3(Bronze Layer)
 ```
