@@ -145,10 +145,10 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 
 
 # 인프라 구성
-- variables.tf      : 리전, 프로젝트 명, ..
-- version.tf        : 버전
-- provider.tf       : 공급자 (aws)
-- locals.tf         : 반복 데이터, 가공값, 
+- [*]variables.tf      : 리전, 프로젝트 명, ..
+- [v]version.tf        : 버전
+- [v]provider.tf       : 공급자 (aws)
+- [v]locals.tf         : 반복 데이터, 가공값, 
 - vpc.tf            : 네트워크
 - sg.tf             : 보안 그룹
 - iam.tf            : fargate가 ecr에서 이미지 획득, cloudwatch에 로그 기록 -> 권한 부여
