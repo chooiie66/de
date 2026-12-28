@@ -149,7 +149,7 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 - [v]version.tf        : 버전
 - [v]provider.tf       : 공급자 (aws)
 - [v]locals.tf         : 반복 데이터, 가공값, 
-- vpc.tf            : 네트워크
+- [v]vpc.tf            : 네트워크
 - sg.tf             : 보안 그룹
 - iam.tf            : fargate가 ecr에서 이미지 획득, cloudwatch에 로그 기록 -> 권한 부여
 - logs.tf           : cloudwatch에 로그 그룹을 생성해 저장(추후 데이터 파이프라인 구성 시 제외) -> 모니터링
