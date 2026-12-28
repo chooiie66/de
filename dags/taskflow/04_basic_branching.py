@@ -29,9 +29,9 @@ KST = pendulum.timezone("Asia/Seoul")
      catchup        = False,
      tags           = ["branching", "trigger_rule","basic"] # 수정
 )
-
 # 의존성을 먼저 만들고, define 하면 된다. 3-2 -> 3-3 -> 3-1
 def basic_branching():
+    
     # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 x
     @task.branch(task_id="branch")
     def choice_branch():

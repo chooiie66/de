@@ -60,6 +60,7 @@ def load_rows(rows):
     # 데이터 insert 처리 (airflow에서 진행)
     # 1. 모듈 가져오기
     from airflow.providers.mysql.hooks.mysql import MySqlHook
+    
     # 2. sql 구성
     # 짧은 시간에 중복데이터(키, 기준)가 발생 시 나중 ㅔ이터로 업
     sql = """

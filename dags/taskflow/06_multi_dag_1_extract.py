@@ -25,7 +25,6 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
      catchup        = False,
      tags           = ["multi-dag","etl"] # 수정
 )
-
 def multi_dag_1_extract():
     # 3-1. extract 후 csv 저장 후 경로 xcom 등록
     @task(task_id="extract")

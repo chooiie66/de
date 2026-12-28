@@ -35,6 +35,7 @@ KST = pendulum.timezone("Asia/Seoul") # 한국 표준 시
 
 # 의존성을 먼저 만들고, define 하면 된다. 3-2 -> 3-3 -> 3-1
 def mysql_etl():
+
     # 3-1. TASK 정의 -> 수행 순서대로 정의할 필요 x
     create_table = SQLExecuteQueryOperator(
         task_id = "create_table_task",
@@ -43,6 +44,7 @@ def mysql_etl():
         # 호스트 : mysql, 로그인 : root, 비번 : root, 포트 : 3306, 스키마 : my_datawarehouse 입력
         sql =  CREATE_SENSOR_TABLE
     )
+    
     @task(task_id="extract")
     def extract():
         return extract_rows(get_current_context())
