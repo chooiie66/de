@@ -1,0 +1,2 @@
+Requirement already satisfied: Faker in C:\Users\Dell 3571\AppData\Local\Python\pythoncore-3.15-64\Lib\site-packages (40.83.0)
+Requirement already satisfied: tzdata in C:\Users\Dell 3571\AppData\Roaming\Python\Python315\site-packages (from Faker) (2026.6)
