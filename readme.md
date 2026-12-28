@@ -163,3 +163,30 @@ duplicate
 malformed_json
 ...
 ```
+
+# 로그 발생기 + 데이터파이프라인 연결
+```
+```
+              Data Source Simulator
+              Fargate + Python/Faker /  E`L`K, E`F`K
+                      │ <- (다양한 출력 방향으로 전개)
+    ┌─────────────────┼─────────────────┐
+    │                 │                 │
+    ▼                 ▼                 ▼
+    S3              Kinesis            Kafka
+File/Batch         AWS Stream       Event Stream
+    │                 │                 │
+    └─────────────┬───┴─────────────────┘
+                  ▼
+            Bronze Layer ( law 데이터 적재, s3 저장 )
+                  │
+          ETL / ELT Processing
+      Pandas / Polars / Spark   <- Ai에게 요청해서 구성, 챕터 4에서 진행
+                  │
+                Silver
+                  │
+                Gold
+                  │
+    Athena / OpenSearch / BI   <- 데이터를 필요로 하는 고객에게 전달
+```
+```
