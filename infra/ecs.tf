@@ -36,10 +36,14 @@ resource "aws_ecs_task_definition" "generator"{
     # 컨테이너 상세 정의서(명세서)
     container_definitions = jsonencode([
     {
+        # 컨테이너 이름
         name      = "log-generator"
+        # 이미지 명
         image     = "${aws_ecr_repository.generator.repository_url}:${var.image_tag}"
+        # 본 컨테이너는 해당 task의 필수 컨테이너다 선언.
         essential = true
 
+        # 환경 변수 -> 외부에서 통제가 가능함. 
         environment = [
         { name = "DOMAIN", value = "ecommerce" },
         { name = "DURATION_SECONDS", value = "300" },
@@ -56,12 +60,16 @@ resource "aws_ecs_task_definition" "generator"{
         { name = "RUN_ID", value = "manual" }
         ]
 
+        # cloudwatch 로그 전송 설정
         logConfiguration = {
         logDriver = "awslogs"
 
+        # 옵션 
         options = {
+            # 로그 전달되는 그룹 및 리전 
             "awslogs-group"         = aws_cloudwatch_log_group.generator.name
             "awslogs-region"        = var.aws_region
+            # 프리픽스 설정
             "awslogs-stream-prefix" = "generator"
         }
         }
