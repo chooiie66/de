@@ -29,3 +29,15 @@ variable "log_retention_days" {
   type        = number
   description = "로그 저장 기간. 이후 자동 삭제"
 }
+
+# fargate 컴퓨팅 옵션
+variable "task_cpu"{
+  default = 512
+  type = number
+  description = "0.5 vCPU"
+}
+variable "task_memory"{
+  default = 1024
+  type = number
+  description = "Mib"
+}
