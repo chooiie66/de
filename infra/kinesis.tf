@@ -2,15 +2,15 @@
 # Kinesis Data Stream : KDS
 # 온디맨드 : 데이터 트래픽 양을 예측 하지 못함. 자동으로 샤드 수를 조정
 # [v]프로비저닝 : 데이터 트래픽을 예측하여서 샤드 수 고정
-resource "aws_kinesis_stream" "logs"{
-    name = local.Kinesis_stream_name
-    # 구성 방식
-    stream_mode_details {
-        # 프로비저닝 모드로 구성 => 샤드 수 직접 지정
-        stream_mode = "PROVISIONED"
-    }
-    # 샤드 수 설정
-    shard_count = var.kinesis_shard_count
-    # kinesis -> firehose로 전송하는 데이터가 전송이 안되었다면 언제까지 보관할 것인가? 
-    retention_period = var.kinesis_retention_hour
+resource "aws_kinesis_stream" "logs" {
+  name = local.Kinesis_stream_name
+  # 구성 방식
+  stream_mode_details {
+    # 프로비저닝 모드로 구성 => 샤드 수 직접 지정
+    stream_mode = "PROVISIONED"
+  }
+  # 샤드 수 설정
+  shard_count = var.kinesis_shard_count
+  # kinesis -> firehose로 전송하는 데이터가 전송이 안되었다면 언제까지 보관할 것인가? 
+  retention_period = var.kinesis_retention_hour
 }
