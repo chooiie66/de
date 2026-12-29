@@ -1,11 +1,8 @@
 # 출력
 output "ecs_cluster_name"{
-    value=aws_cluster.generator.name
+value = aws_ecs_cluster.generator.name
 }
 
-output "ecr_repo_url"{
-    value = aws_ecr_repository.generator.repository_url
-}
 output "ecr_repo_url"{
     value = aws_ecr_repository.generator.repository_url
 }
