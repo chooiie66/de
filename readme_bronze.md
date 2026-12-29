@@ -1,0 +1,45 @@
+# 개요
+- log_gen 브런치는 로그를 cloudwatch에 저장하고 있음.
+    - 모니터링 용도임, 데이터 파이프라인 관점에서는 불필요한 경로.
+- s3에 다이렉트로 저장한다면 
+    - 불필요한 I/O가 아주 많이 발생(건건이 발생 -> 비용이 크게 상승)
+    - 작은 파일들이 많이 발생
+    - 부적절함
+- 실시간 스트리밍 수집 서비스 활용 -> kinesis 활용
+- 데이터를 모아서 (시간 기준, 용량 기준) 한번에 s3로 저장 -> firehose로 활용
+- streaming Ingestion
+- 발전 방향
+    - [v]현재 : loggen ->  kinesis -> firehose(버퍼링/포맷팅(json1|parquet|ice..)) -> s3
+    - 발전 : loggen -> kinesis -> flink(대용량 실시간 전처리) or lambda -> firehose -> s3
+
+# 목표 시스템
+- 메달리온 아키텍처 기반에서 데이터 파이프라인을 구성해 브론즈 레이어까지 구성
+```
+                                    ┌→ CloudWatch Logs
+                                    │   운영/디버깅
+    `Fargate 기반 log generator`────┤
+                                    |
+                                    ㄴ> kinesis
+                                        |   
+                                        |
+                                        firehose
+                                        |
+                                        s3 : bronze layer (메달리온 아키테처 기반)
+```
+# 메달리온 아키텍처
+- 메달리온 아키텍처( medallion architecture)
+- 데이터 레이크하우스에서 데이터를 브론즈(Bronze) + 실버(Silver) -> 골드(Gold) 세 계층으로 나뉘어 
+`점진적으로 정제하고 품질을 높이는 데이터 설계 패턴`
+- 3계층
+    - [*]브론즈(Bronze, 원시 데이터):
+        - 수집한 원본을 거의 변형 없이 적재하는 구간
+        - 오염 데이터는 별도 관리 
+    - 실버 ( silver , 정제 표준화 데이터):
+        - 중복 제거, 결측치, 이상치 처리, 스키마 검증, 시간대/형식 표준화, 소스 간 조인을 거쳐 전사기준의
+            ' 단일 진실 공급원(Single Source of Truth)'
+        - pandas/polars/spark 등 데이터 처리 모듈 필요
+        - 처리 시간 및 빈도에 따라 airflow 가동
+        - athena, opensearch, pandas/polars/spark => lambda, spark 등 서비스 활용
+    - 골드( Gold , 비즈니스 최적화 데이터):
+        - 모델 학습용, 데이터 분석용, 대시보드(관제)용, 보고서기반(의사결정을 위한) 등 ...
+        - athena, opensearch, pandas/polars/spark => lambda, spark(emr)등 서비스 활용
