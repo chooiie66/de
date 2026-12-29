@@ -173,3 +173,19 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 - ECR 로그인
 - DOCKER을 이용해 이미지 build
 - ECR에 태그 latest인 이미지를 push
+
+# 로그 발생
+- 사용법
+```
+  .\scripts\run-generator.bat   [domain] [duration] [rps] [corruption] [task_count] [output] [time_scale]
+  .\scripts\run-generator.sh    [domain] [duration] [rps] [corruption] [task_count] [output] [time_scale]
+```
+- 샘플
+```
+  .\scripts\run-generator.bat ecommerce 10 5 0.01 1 ap-northeast-2 1
+```
+# 삭제 (위치에 따라 명령 옵션 조절)
+```
+# ~/infra 에서 아래 명령 수행
+terraform destory
+```
