@@ -49,7 +49,7 @@
 - 기존  => 관련된 인프라 요소 수정
     - variables.tf              # 수정/추가
     - version.tf
-    - provider.tf               # 수정/추가
+    - [v]provider.tf               # 1.수정/추가
     - localst.f                 # 수정/추가
     - vpc.tf
     - sg.tf
@@ -60,5 +60,19 @@
 - 추가
     - kinesis.tf
     - firehose.tf
-    - s3.tf
+    - [v]s3.tf                     # 2. 신규 구성
 ```
+# 로그제너레이터
+- ECS Task => Kinesis 전송 => 필요패키지 추가 
+- 패키지 추가
+    ```
+    boto3 # AWS SDK 패키지
+    ```
+- requirements.txt
+    - `boto3` 추가
+- 영향을 받는 py들 일부 조정
+    - config.py
+    - output.py
+        - 출력의 방향을 kinesis 추가
+    - main.py
+        - 매개변수 조정
