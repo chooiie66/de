@@ -161,4 +161,15 @@ Fargate(python+ecs등) -> Kinesis -> firehose -> S3(Bronze Layer)
 - 조건
   - 로컬 PC에서 .\scripts\run-local.bat 구동 테스트 ok
   - 인프라 구성 plan OK
-- 세팅
+- 세팅 ( 프로젝트 루트에서 진행 )
+  ```
+  .\scripts\setup.bat
+  .\scripts\setup.sh
+  ```
+  - terraform init
+  - terraform apply
+    - ecr repository
+    - ecs/fargate 관련 인프라 구성
+- ECR 로그인
+- DOCKER을 이용해 이미지 build
+- ECR에 태그 latest인 이미지를 push
