@@ -31,20 +31,20 @@ variable "log_retention_days" {
 }
 
 # fargate 컴퓨팅 옵션
-variable "task_cpu"{
-  default = 512
-  type = number
+variable "task_cpu" {
+  default     = 512
+  type        = number
   description = "0.5 vCPU"
 }
-variable "task_memory"{
-  default = 1024
-  type = number
+variable "task_memory" {
+  default     = 1024
+  type        = number
   description = "Mib"
 }
 
 # 이미지의 태그 -> latest
-variable "image_tag"{
-  default = "latest"
-  type = string
+variable "image_tag" {
+  default     = "latest"
+  type        = string
   description = "task가 정의될 때 참고하는 태그명, 가장 최신을 의미함."
 }
