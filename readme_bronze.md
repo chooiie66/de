@@ -43,3 +43,22 @@
     - 골드( Gold , 비즈니스 최적화 데이터):
         - 모델 학습용, 데이터 분석용, 대시보드(관제)용, 보고서기반(의사결정을 위한) 등 ...
         - athena, opensearch, pandas/polars/spark => lambda, spark(emr)등 서비스 활용
+
+# 인프라 구성 (업데이트)
+```
+- 기존  => 관련된 인프라 요소 수정
+    - variables.tf
+    - version.tf
+    - provider.tf
+    - localst.f
+    - vpc.tf
+    - sg.tf
+    - iam.tf
+    - logs.tf
+    - ecr.tf
+    - ecs.tf
+- 추가
+    - kinesis.tf
+    - firehose.tf
+    - s3.tf
+```
