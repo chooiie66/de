@@ -50,7 +50,7 @@ resource "aws_ecs_task_definition" "generator" {
       environment = [
         # [브론즈 추가]
         # kinesis 기능 활성화
-        { name = "KINESIS_ENABLE", value = "true"},
+        { name = "KINESIS_ENABLED", value = "true"},
         # kinesis 이름
         { name = "KINESIS_STREAM_NAME", value = aws_kinesis_stream.logs.name},
         { name = "DOMAIN", value = "ecommerce" },

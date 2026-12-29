@@ -20,14 +20,14 @@ output "public_subnet_ids" {
 }
 # [브론즈 추가]
 output "kinesis_stream_name"{
-  value=
+  value=aws_kinesis_stream.logs.name
 }
 output "kinesis_stream_arn"{
-  value=
+  value=aws_kinesis_stream.logs.arn
 }
 output "firehose_name"{
-  value=
+  value=aws_kinesis_firehose_delivery_stream.logs.name
 }
 output "s3_bucket_name"{
-  value=
+  value= aws_s3_bucket.data.bucket
 }
