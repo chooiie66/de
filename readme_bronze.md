@@ -53,7 +53,7 @@
     - [v]locals.tf              # 4. 수정/추가
     - [v]vpc.tf
     - [v]sg.tf
-    - [v]iam.tf                    # 6. 수정/추가 (firehose 관련, ecs task -> kinesis put)
+    - [v]iam.tf                 # 6. 수정/추가 (firehose 관련, ecs task -> kinesis put)
     - [v]logs.tf
     - [v]ecr.tf                 
     - [v]ecs.tf                 # 7. 수정/추가
@@ -73,7 +73,7 @@
     - `boto3` 추가
 - 영향을 받는 py들 일부 조정
     - config.py                 # 10. 수정/추가
-    - output.py
+    - output.py                 # 11. 수정/추가
         - 출력의 방향을 kinesis 추가
     - main.py                   # 9. 수정/추가
         - 매개변수 조정
