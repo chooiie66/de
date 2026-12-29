@@ -55,9 +55,9 @@
     - [v]sg.tf
     - [v]iam.tf                    # 6. 수정/추가 (firehose 관련, ecs task -> kinesis put)
     - [v]logs.tf
-    - [v]ecr.tf                 # 7. 수정/추가
-    - ecs.tf                    # 수정/추가
-    - output.tf                 # 수정/추가
+    - [v]ecr.tf                 
+    - [v]ecs.tf                 # 7. 수정/추가
+    - output.tf                 # 8. 수정/추가
 - 추가
     - [v]kinesis.tf                # 3. 신규 구성
     - firehose.tf
@@ -72,8 +72,8 @@
 - requirements.txt
     - `boto3` 추가
 - 영향을 받는 py들 일부 조정
-    - config.py
+    - config.py                 # 10. 수정/추가
     - output.py
         - 출력의 방향을 kinesis 추가
-    - main.py
+    - main.py                   # 9. 수정/추가
         - 매개변수 조정
