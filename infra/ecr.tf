@@ -1,5 +1,5 @@
 # 저장소 구성
-resource "aws_ecr_repository" "web" {
+resource "aws_ecr_repository" "generator" {
   # 저장소의 이름
   name = "${local.repository_name}/web"
   image_tag_mutability = "MUTABLE"  # 같은 태그로 이미지 갱신 허용
