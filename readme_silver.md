@@ -147,4 +147,19 @@ L pom.xml               # 의존성 파일들을 다운로드가 필요하고
 - 사전 설치 프로그램 필요
 ```
 # java, maven : java 기반 프로젝트의 라이브러리 의존성 관리, 컴파일, 테스트, 패키징 배포를 자동화하는 빌드 도구.
+
+## 윈도우
+winget search Microsoft.OpenJDK
+winget install Microsoft.OpenJDK.11
+
+## 맥
+brew search microsoft-openjdk
+brew install --cask microsoft-openjdk@11
+--- 설치후
+java -version
+
+# maven
+# https://maven.apache.org/download.cgi > apache-maven-3.10.3-bin.zip 다운로드
+# 압축 해제
+# apache-maven-3.10.3\bin 환경변수 path 추가
 ```
