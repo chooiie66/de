@@ -176,3 +176,9 @@ flink
 L target
     L flink-silver.zip
 ```
+
+# 최종 세팅
+```
+.\scripts\setup-flink.bat
+.\scripts\setup-flink.sh
+```

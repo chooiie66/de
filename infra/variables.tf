@@ -114,7 +114,7 @@ variable "rejected_kinesis_retention_hour" {
 # flink 관련
 variable "flink_runtime_environment" {
   default     = "FLINK-1_20"
-  type        = number
+  type        = string
   description = "flink의 런타임 환경 버전"
   # 런타임 환경
 }
@@ -150,7 +150,7 @@ variable "flink_parallelism" {
 # kinesis 샤드 4 => flink 병렬 4 : flink 1개 task가 샤드 1개(여러개) 담당
 # kinesis 샤드 4 => flink 병렬 8 : 사용하지 않는 상태 존재함(낭비)
 variable "flink_parallelism_per_kpu" {
-  default     = "LATEST"
-  type        = string
+  default     = 1
+  type        = number
   description = ""
 }

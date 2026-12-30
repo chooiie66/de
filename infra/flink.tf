@@ -28,8 +28,8 @@ resource "aws_s3_object" "flink_app" {
 
 # flink 
 resource "aws_kinesisanalyticsv2_application" "silver" {
-    #권한
-    service_execution_role = aws_iam_role.flink.arn
+  #권한
+  service_execution_role = aws_iam_role.flink.arn
   # 이름
   name = local.flink_application_name
   # 설명

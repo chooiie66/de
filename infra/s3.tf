@@ -7,7 +7,7 @@ resource "aws_s3_bucket" "data" {
   force_destroy = true
 }
 # 외부 public 접근 차단(내부에서만 접근 가능, 권한이 있는 경우에만 접근)
-resource "aws_s3_bucket_public_access_block" "name" {
+resource "aws_s3_bucket_public_access_block" "data" {
   # 버킷
   bucket = aws_s3_bucket.data.id
   # 정책
