@@ -106,22 +106,22 @@ L errors/
     - variables.tf              # 1,3,6 수정/추가
     - version.tf
     - provider.tf            
-    - locals.tf                 # 2,5 수정/추가
+    - [*]locals.tf                 # 2,5 수정/추가
     - vpc.tf
     - sg.tf
     - iam
     - logs.tf
     - ecr.tf                 
     - ecs.tf               
-    - output.tf      
+    - [*]output.tf      
     - kinesis.tf           
-    - firehose.tf
+    - [v]firehose.tf
     - s3.tf
 # 신규     
-silver.tf           # silver.tf, kinesis, furehose 6
-rejected.tf         # silver kinesis, firehose  : 4,7        
-glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
+[*]silver.tf           # silver.tf, kinesis, furehose 6
+[v]rejected.tf         # silver kinesis, firehose  : 4,7        
+[*]glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
 flink.tf            # flink 애플리케이션 구성   8
-flink-iam.tf        # flink 권한, 역할(= flink,firehose, kinesis) 역할 9. 추가/수정
+[*]flink-iam.tf        # flink 권한, 역할(= flink,firehose, kinesis) 역할 9. 추가/수정
 flink-log.tf        # flink cloudwatch 로그 관리
 ```
