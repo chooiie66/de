@@ -152,6 +152,10 @@ L pom.xml               # 의존성 파일들을 다운로드가 필요하고
 winget search Microsoft.OpenJDK
 winget install Microsoft.OpenJDK.11
 
+## 윈도우 설정
+- JAVA_HOME
+- C:\Program Files\Microsoft\
+
 ## 맥
 brew search microsoft-openjdk
 brew install --cask microsoft-openjdk@11
@@ -167,4 +171,8 @@ java -version
 ```
 ./scripts/build-flink.bat
 ./scripts/build-flink.sh
+---
+flink
+L target
+    L flink-silver.zip
 ```
