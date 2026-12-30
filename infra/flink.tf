@@ -84,13 +84,17 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
         }
 
         property_group {
-        property_group_id = "kinesis.analytics.flink.run.options"
+            # 고정 값 사전 준비되어있는 예약 그룹
+            property_group_id = "kinesis.analytics.flink.run.options"
 
-        property_map = {
-            "python"  = "main.py"
-            "jarfile" = "lib/pyflink-dependencies.jar"
-            "pyFiles" = "transform.py"
-        }
+            property_map = {
+                # flink 앱에 대한 엔트리 포인트
+                "python"  = "main.py"
+                # pyflink에서 kinesis 접근 시 필요한 라이브러리 명시
+                "jarfile" = "lib/pyflink-dependencies.jar"
+                # 실제 변환 작업 시 관련해서 가져와야할 py 명시 -> 내부적으로 import 하여 사용하게 됨
+                "pyFiles" = "transform.py"
+            }
         }
     }
 
