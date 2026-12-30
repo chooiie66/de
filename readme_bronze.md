@@ -15,14 +15,15 @@
 # 목표 시스템
 - 메달리온 아키텍처 기반에서 데이터 파이프라인을 구성해 브론즈 레이어까지 구성
 ```
+# 데이터는 단방향으로 흐름
                                     ┌→ CloudWatch Logs
                                     │   운영/디버깅
     `Fargate 기반 log generator`────┤
                                     |
-                                    ㄴ> kinesis
+                                    ㄴ> kinesis : 실시간 데이터를 전달( 성능은 shards 수로 조정, 프로비저닝 모드), 24시간 `설정` 보관(전송 안될경우) -> 백필처리
                                         |   
                                         |
-                                        firehose
+                                        firehose : 버퍼구성 => s3에게 put
                                         |
                                         s3 : bronze layer (메달리온 아키테처 기반)
 ```
@@ -77,3 +78,19 @@
         - 출력의 방향을 kinesis 추가
     - main.py                   # 9. 수정/추가
         - 매개변수 조정
+
+# 절차
+```
+# 세팅 ( 인프라 구성 완료 )
+setup.bat
+
+# 로그 발생
+.\scripts\run-generator.bat ecommerce 10 5 0.01 1 ap-northeast-2 1
+
+# 데이터 파이프라인 흐름 대시보드 확인( KINESIS, FIREHOSE : 모니터링 )
+
+# 로그 확인 ( S3에 적재된 파일, 파티션, 다운로드 압축 해제 후 실제 내용 )
+- 파티션: 버킷/bronze/year=2026/month=12/day=29/hour=15
+- 실시간 로그 확인 (cloudwatch 기준)
+aws logs tail "/ecs/ai-cp2-07-loggen" -- follow --region "ap-northeast-2"
+```
