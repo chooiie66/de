@@ -47,23 +47,28 @@ resource "aws_kinesisanalyticsv2_application" "silver" {
     }
 
     environment_properties {
+        # application_properties.json에 설정된 id와 동일해야 함.
+        # kinesis 설정
+
+        # 입력에 대한 구성
         property_group {
         property_group_id = "InputStream0"
 
-        property_map = {
-            "stream.arn"                 = aws_kinesis_stream.logs.arn
-            "aws.region"                 = var.aws_region
-            "flink.source.init.position" = var.flink_source_init_position
-        }
+            property_map = {
+                "stream.arn"                 = aws_kinesis_stream.logs.arn
+                "aws.region"                 = var.aws_region
+                # 현재는 flink 가동 후에 유입된 데이터만 처리하겠다
+                "flink.source.init.position" = var.flink_source_init_position
+            }
         }
 
         property_group {
-        property_group_id = "OutputStream0"
+            property_group_id = "OutputStream0"
 
-        property_map = {
-            "stream.arn" = aws_kinesis_stream.silver.arn
-            "aws.region" = var.aws_region
-        }
+            property_map = {
+                "stream.arn" = aws_kinesis_stream.silver.arn
+                "aws.region" = var.aws_region
+            }
         }
 
         property_group {
