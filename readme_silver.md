@@ -179,10 +179,22 @@ L target
 
 # 최종 세팅
 ```
+# 셋업
 .\scripts\setup-flink.bat
 .\scripts\setup-flink.sh
----
 
+# flink 상태 체크
+# READY -> STARTING -> RUNNING
+.\scripts\flink-status.bat
+sh ./scripts/flink-status.sh
+---
+------------------------------------------------------------                                          
+|                    DescribeApplication                   |
++--------------------------------+-------------+-----------+
+|              Name              |   Runtime   |  Status   |
++--------------------------------+-------------+-----------+
+|  ai-cp2-07-loggen-silver-flink |  FLINK-1_20 |  RUNNING  |        <- 확인되면 로그 발생
++--------------------------------+-------------+-----------+
 ---
 # 시작
 .\scripts\flink-start.bat
@@ -190,4 +202,5 @@ L target
 .\scripts\flink-stop.bat
 
 # 로그 발생
+.\scripts\run-generator.bat smartfactory 300 5 0.01 1 ap-northeast-2 1
 ```
