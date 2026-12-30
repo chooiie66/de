@@ -181,4 +181,13 @@ L target
 ```
 .\scripts\setup-flink.bat
 .\scripts\setup-flink.sh
+---
+
+---
+# 시작
+.\scripts\flink-start.bat
+# 중단
+.\scripts\flink-stop.bat
+
+# 로그 발생
 ```
