@@ -53,10 +53,10 @@ L errors/
 ```
 # 인프라 구성
 
-    - variables.tf              # 1. 수정/추가
+    - variables.tf              # 1,3 수정/추가
     - version.tf
     - provider.tf            
-    - locals.tf                 # 2. 수정/추가
+    - locals.tf                 # 2,5 수정/추가
     - vpc.tf
     - sg.tf
     - iam
@@ -69,7 +69,7 @@ L errors/
     - s3.tf
 # 신규     
 silver.tf           # silver.tf, kinesis, furehose
-rejected.tf         # silver kinesis, firehose           
+rejected.tf         # silver kinesis, firehose  : 4.        
 glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
 flink.tf            # flink 애플리케이션 구성
 flink-iam.tf        # flink 권한, 역할(= flink,firehose, kinesis) 역할
