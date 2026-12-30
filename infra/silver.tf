@@ -39,6 +39,6 @@ resource "aws_kinesis_firehose_delivery_stream" "silver" {
 
   }
   depends_on = [
-    aws_iam_role_policy.firehose
+    aws_iam_role_policy.firehose_silver
   ]
 }
