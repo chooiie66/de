@@ -110,3 +110,12 @@ variable "rejected_kinesis_retention_hour" {
   description = "KDS 미전송 데이터 보관 시간"
 
 }
+
+# flink 관련
+variable "rejected_kinesis_retention_hour"{
+  default = "FLINK-1_20"
+  type = number
+  description = "flink의 런타임 환경 버전"
+  # 런타임 환경
+  runtime_environment = var.flink_runtime_environment
+}
