@@ -71,6 +71,6 @@ L errors/
 silver.tf           # silver.tf, kinesis, furehose 6
 rejected.tf         # silver kinesis, firehose  : 4,7        
 glue-silver.tf      # glue 데이터베이스, 테이블, 스키마 구성
-flink.tf            # flink 애플리케이션 구성
+flink.tf            # flink 애플리케이션 구성   8
 flink-iam.tf        # flink 권한, 역할(= flink,firehose, kinesis) 역할
 flink-log.tf        # flink cloudwatch 로그 관리
