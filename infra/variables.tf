@@ -112,10 +112,14 @@ variable "rejected_kinesis_retention_hour" {
 }
 
 # flink 관련
-variable "rejected_kinesis_retention_hour"{
+variable "flink_runtime_environment"{
   default = "FLINK-1_20"
   type = number
   description = "flink의 런타임 환경 버전"
   # 런타임 환경
-  runtime_environment = var.flink_runtime_environment
+}
+variable "flink_start_application" {
+  default     = true
+  type        = bool
+  description = "실행 옵션. 즉시 실행"
 }
