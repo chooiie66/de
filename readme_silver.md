@@ -53,10 +53,10 @@ L errors/
 ```
 # 인프라 구성
 
-    - variables.tf              
+    - variables.tf              # 1. 수정/추가
     - version.tf
     - provider.tf            
-    - locals.tf              
+    - locals.tf                 # 2. 수정/추가
     - vpc.tf
     - sg.tf
     - iam
