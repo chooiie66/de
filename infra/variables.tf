@@ -112,9 +112,9 @@ variable "rejected_kinesis_retention_hour" {
 }
 
 # flink 관련
-variable "flink_runtime_environment"{
-  default = "FLINK-1_20"
-  type = number
+variable "flink_runtime_environment" {
+  default     = "FLINK-1_20"
+  type        = number
   description = "flink의 런타임 환경 버전"
   # 런타임 환경
 }
