@@ -1,34 +1,10 @@
 # [실버 추가] flink 로그를 cloudwatch에 전송
-locals {
-    # flink 앱 로컬 경로
-    # ${path.module} : ~/infra
-    flink_artifact_path = "${path.module}/../flink/target/flink-silver.zip"
-    # zip 내용에 대해서 md5 해싱 계산 -> 코드가 변경되었는지 식별 용도 활용
-    flink_artifact_hash = filemd5(local.flink_artifact_path)
-
-    # flink 관련
-    flink_application_name = "${var.project_name}-silver-flink"
+resource "aws_cloudwatch_log_group" "flink" {
+    name = local.flink_log_group_name
+    retention_in_days = var.log_retention_days
 }
-# flink app -> s3에 위치
-# 리소스 생성 => s3 내에 객체 생성 => 파일 업로드 진행됨 
-resource "aws_s3_object" "flink_app" {
-  bucket = aws_s3_bucket.data.id
-  # 키 이름에 해시를 부여 => 해시 변경( 코드 수정 / 재압축 등 )
-  key = "flink/applications/flink-silver-${local.flink_artifact_hash}.zip"
-  # 로컬 경로
-  source = local.flink_artifact_path
-  # zip 파일에 대한 해시 검사 > 소스 변화 감지 
-  source_hash = local.flink_artifact_hash
-  # 의존성
-  depends_on = [ aws_s3_bucket_public_access_block.data ]
-}
-
-# flink
-resource "aws_kinesisanalyticsv2_application" "silver" {
-  # 이름
-  name = local.flink_application_name
-  # 설명
-  description = "silver kinesis using flink"
-  # 런타임 환경
-  runtime_environment =  
+# 실시간 처리 -> 로그 스트림 생성
+resource "aws_cloudwatch_log_stream" "flink" {
+  name = local.flink_log_stream_name
+  log_group_name = aws_cloudwatch_log_group.flink.name
 }

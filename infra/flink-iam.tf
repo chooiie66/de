@@ -116,3 +116,104 @@ resource "aws_iam_role_policy" "firehose_rejected" {
   role   = aws_iam_role.rejected_firehose_role.id
   policy = data.aws_iam_policy_document.rejected_policy.json
 }
+
+# flink 역할 권한 등
+
+data "aws_iam_policy_document" "flink_assume" {
+  statement {
+    effect  = "Allow"
+    actions = ["sts:AssumeRole"]
+
+    principals {
+      type        = "Service"
+      identifiers = ["kinesisanalytics.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role" "flink" {
+  name               = "${var.project_name}-flink-role"
+  assume_role_policy = data.aws_iam_policy_document.flink_assume.json
+}
+
+data "aws_iam_policy_document" "flink" {
+  statement {
+    sid    = "ReadBronzeKinesis"
+    effect = "Allow"
+    actions = [
+      "kinesis:DescribeStream",
+      "kinesis:DescribeStreamSummary",
+      "kinesis:GetShardIterator",
+      "kinesis:GetRecords",
+      "kinesis:ListShards"
+    ]
+    resources = [
+      aws_kinesis_stream.logs.arn
+    ]
+  }
+
+  statement {
+    sid    = "WriteSilverKinesis"
+    effect = "Allow"
+    actions = [
+      "kinesis:PutRecord",
+      "kinesis:PutRecords"
+    ]
+    resources = [
+      aws_kinesis_stream.silver.arn
+    ]
+  }
+
+  statement {
+    sid    = "WriteRejectKinesis"
+    effect = "Allow"
+    actions = [
+      "kinesis:PutRecord",
+      "kinesis:PutRecords"
+    ]
+    resources = [
+      aws_kinesis_stream.rejected.arn
+    ]
+  }
+
+  statement {
+    sid    = "ReadFlinkCode"
+    effect = "Allow"
+    actions = [
+      "s3:GetObject",
+      "s3:GetObjectVersion"
+    ]
+    resources = [
+      "${aws_s3_bucket.data.arn}/flink/*"
+    ]
+  }
+
+  statement {
+    sid    = "DescribeFlinkLog"
+    effect = "Allow"
+    actions = [
+      "logs:DescribeLogGroups",
+      "logs:DescribeLogStreams"
+    ]
+    resources = [
+      "*"
+    ]
+  }
+
+  statement {
+    sid    = "WriteFlinkLog"
+    effect = "Allow"
+    actions = [
+      "logs:PutLogEvents"
+    ]
+    resources = [
+      "${aws_cloudwatch_log_group.flink.arn}:*"
+    ]
+  }
+}
+
+resource "aws_iam_role_policy" "flink" {
+  name   = "${var.project_name}-flink-policy"
+  role   = aws_iam_role.flink.id
+  policy = data.aws_iam_policy_document.flink.json
+}
