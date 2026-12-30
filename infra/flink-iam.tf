@@ -118,7 +118,7 @@ resource "aws_iam_role_policy" "firehose_rejected" {
 }
 
 # flink 역할 권한 등
-
+# flink 모든 권한 조회
 data "aws_iam_policy_document" "flink_assume" {
   statement {
     effect  = "Allow"
@@ -130,12 +130,14 @@ data "aws_iam_policy_document" "flink_assume" {
     }
   }
 }
-
+# flink 관련 role 구성
 resource "aws_iam_role" "flink" {
   name               = "${var.project_name}-flink-role"
   assume_role_policy = data.aws_iam_policy_document.flink_assume.json
 }
-
+# flink가 필요로 하는 퍼미션 추가
+# flink 입력원(브론즈 kinesis), 출력원(silver/rejected kinesis), 로그(cloudwatch), 코드읽기(s3)
+# 이 사항들에 대한 권한 조회
 data "aws_iam_policy_document" "flink" {
   statement {
     sid    = "ReadBronzeKinesis"
@@ -212,6 +214,7 @@ data "aws_iam_policy_document" "flink" {
   }
 }
 
+# role에 권한 부여 
 resource "aws_iam_role_policy" "flink" {
   name   = "${var.project_name}-flink-policy"
   role   = aws_iam_role.flink.id
