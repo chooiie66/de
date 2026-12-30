@@ -10,9 +10,9 @@
     ↓
     정상 데이터 Kinesis
     ↓
-    firehose
+    firehose (용량, 시간 설정에 따라 지연 발생)
     ↓
-    s3 silver (transform data) : 전처리된 데이터 보관 -> 골드로 진행 단계
+    s3 silver (transform data) : 전처리된 데이터 보관 -> 골드로 진행 단계, partquet 저장 ㉾  스키마 필요(glue 이용)
 
 ```
 
