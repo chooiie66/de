@@ -1,23 +1,23 @@
- # [실버추가] AWS Glue Data Catalog, 데이터베이스와 테이블/스키마 제공하는 기능 정의 -> 추후 Athena에서 쿼리(SQL) 사용시 활용됨
- # 1. 데이터베이스 구성
+# [실버추가] AWS Glue Data Catalog, 데이터베이스와 테이블/스키마 제공하는 기능 정의 -> 추후 Athena에서 쿼리(SQL) 사용시 활용됨
+# 1. 데이터베이스 구성
 resource "aws_glue_catalog_database" "silver" {
-  name = "${replace(var.project_name, "-","_")}_silver_glue_db"
+  name = "${lower(replace(var.project_name, "-", "_"))}_silver_glue_db"
 }
- # 2. 테이블 구성 -> 스키마 완료 -> 기반으로 parquet 형태로 데이터 구성 시 논리적인 테이블 베이스가 됨.
- # 추후 이 구조를 기반으로 SQL을 수행해 집계,통계, 등등 골드 레이어에서 활용할 수 있음.
- resource "aws_glue_catalog_table" "silver" {  
-   # 1. 메타정보
-   name = "silver_logs_tbl"
-   database_name = aws_glue_catalog_database.silver.name
-   table_type = "EXTERNAL_TABLE" # 테이블의 원 데이터는 => s3에 존재 => 외부에 존재함
-   # 2. 파라미터 지정
-   parameters = {
+# 2. 테이블 구성 -> 스키마 완료 -> 기반으로 parquet 형태로 데이터 구성 시 논리적인 테이블 베이스가 됨.
+# 추후 이 구조를 기반으로 SQL을 수행해 집계,통계, 등등 골드 레이어에서 활용할 수 있음.
+resource "aws_glue_catalog_table" "silver" {
+  # 1. 메타정보
+  name          = "silver_logs_tbl"
+  database_name = aws_glue_catalog_database.silver.name
+  table_type    = "EXTERNAL_TABLE" # 테이블의 원 데이터는 => s3에 존재 => 외부에 존재함
+  # 2. 파라미터 지정
+  parameters = {
     # 실 데이터가 Glue 외부에 있다르는 설정
-    EXTERNAL              = "TRUE"
+    EXTERNAL = "TRUE"
     # Parquet 압축 형식으로 지정 SNAPPY : 빠른 속도에 초점
     "parquet.compression" = "SNAPPY" # 구글이 만든 C++ 기반 고속 압축/해제 라이브러리
     # 파티션을 활성화 하겠다, 파티션 되어서 데이터는 저장 되어 있다.
-    "projection.enabled"  = "true"
+    "projection.enabled" = "true"
 
     # 컬럼 => 파티션 정보 
     "projection.year.type"  = "integer"
@@ -36,10 +36,10 @@ resource "aws_glue_catalog_database" "silver" {
     "projection.hour.digits" = "2"
 
     # 파티션 s3 경로 규칙 => ${year}를 그대로 전달하기 위해서 $를 다시 붙임. $${year}
-    "storage.location.template" = "s3://${aws_s3_bucket.data.bucket}/silver/year=$${year}/month=$${month}/day=$${day}/hour=$${hour}"  
-}
-   # 3. 실제 데이터의 위치, 형식, 스키마 등등 정보 세팅 -> 컬럼 
-   storage_descriptor {
+    "storage.location.template" = "s3://${aws_s3_bucket.data.bucket}/silver/year=$${year}/month=$${month}/day=$${day}/hour=$${hour}"
+  }
+  # 3. 실제 데이터의 위치, 형식, 스키마 등등 정보 세팅 -> 컬럼 
+  storage_descriptor {
     # 데이터가 저장되는 실제 경로의 root 
     location = "s3://${aws_s3_bucket.data.bucket}/silver/"
     # parquet 형식을 지정. s3에 저장되는 파일의 형태 
@@ -50,9 +50,9 @@ resource "aws_glue_catalog_database" "silver" {
 
     # parquet 파일과 glue/athena 등 테이블 간 데이터 구조를 해석하는 역할.
     ser_de_info {
-        # 식별용 이름
-      name                  = "silver-parquet"
-        # 데이터 해석용 지정 ser: 직렬 / de : 역직렬. => 해석용 라이브러리.
+      # 식별용 이름
+      name = "silver-parquet"
+      # 데이터 해석용 지정 ser: 직렬 / de : 역직렬. => 해석용 라이브러리.
       serialization_library = "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe"
     }
 
@@ -103,7 +103,7 @@ resource "aws_glue_catalog_database" "silver" {
     }
 
     # silver 데이터 구성 중 중첩 스키마 해당됨 : {"":{}} => struct
-    
+
     columns {
       name = "service"
       type = "struct<name:string,environment:string,instance_id:string>"
@@ -133,11 +133,24 @@ resource "aws_glue_catalog_database" "silver" {
       name = "_silver"
       type = "struct<layer:string,processor:string,schema_version:string,processed_at:string>"
     }
-   }
-   # 4. 키설정 (파티션으로 데이터가 배치 => year, month, day, hour => 열검색 사용 적절 구성)
-   partition_keys {}
-   partition_keys {}
-   partition_keys {}
-   partition_keys {}
+  }
+  # 4. 키설정 (파티션으로 데이터가 배치 => year, month, day, hour => 열검색 사용 적절 구성)
+  # 열 검색을 위해서 파티션 설정. => 키 등록
+  partition_keys {
+    name = "year"
+    type = "string"
+  }
+  partition_keys {
+    name = "month"
+    type = "string"
+  }
+  partition_keys {
+    name = "day"
+    type = "string"
+  }
+  partition_keys {
+    name = "hour"
+    type = "string"
+  }
 
- }
+}

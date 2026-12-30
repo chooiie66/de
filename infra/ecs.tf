@@ -38,7 +38,7 @@ resource "aws_ecs_task_definition" "generator" {
 
   # 컨테이너 상세 정의서(명세서)
   container_definitions = jsonencode([
-    {    
+    {
       # 컨테이너 이름
       name = "log-generator"
       # 이미지 명
@@ -50,9 +50,9 @@ resource "aws_ecs_task_definition" "generator" {
       environment = [
         # [브론즈 추가]
         # kinesis 기능 활성화
-        { name = "KINESIS_ENABLED", value = "true"},
+        { name = "KINESIS_ENABLED", value = "true" },
         # kinesis 이름
-        { name = "KINESIS_STREAM_NAME", value = aws_kinesis_stream.logs.name},
+        { name = "KINESIS_STREAM_NAME", value = aws_kinesis_stream.logs.name },
         { name = "DOMAIN", value = "ecommerce" },
         { name = "DURATION_SECONDS", value = "300" },
         { name = "MAX_EVENTS", value = "0" },

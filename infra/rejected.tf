@@ -1,32 +1,32 @@
 # [실버 추가] 리젝 레이어 처리 구성을 위한 kinesis, firehose 통합 구성
 
 resource "aws_kinesis_stream" "rejected" {
-  name = local.Kinesis_stream_name
+  name = local.rejected_kinesis_stream_name
   stream_mode_details {
     stream_mode = "PROVISIONED"
   }
   # 샤드 수 설정
-  shard_count = var.kinesis_shard_count
+  shard_count      = var.kinesis_shard_count
   retention_period = var.kinesis_retention_hour
 }
 
 resource "aws_kinesis_firehose_delivery_stream" "rejected" {
   destination = "extended_s3"
 
-  name = local.firehose_name
+  name = local.rejected_firehose_name
 
   kinesis_source_configuration {
     kinesis_stream_arn = aws_kinesis_stream.rejected.arn
-    role_arn = aws_iam_role.rejected_firehose_role.arn
+    role_arn           = aws_iam_role.rejected_firehose_role.arn
   }
   extended_s3_configuration {
-    bucket_arn = aws_s3_bucket.data.arn
-    role_arn = aws_iam_role.rejected_firehose_role
-    buffering_size     = var.firehose_buffer_size
-    buffering_interval = var.firehose_buffer_interval
-    compression_format = "GZIP" 
-    custom_time_zone = "Asia/Seoul"
-    prefix = "rejected/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
+    bucket_arn          = aws_s3_bucket.data.arn
+    role_arn            = aws_iam_role.rejected_firehose_role.arn
+    buffering_size      = var.firehose_buffer_size
+    buffering_interval  = var.firehose_buffer_interval
+    compression_format  = "GZIP"
+    custom_time_zone    = "Asia/Seoul"
+    prefix              = "rejected/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
     error_output_prefix = "error/!{firehose:error-output-type}/year=!{timestamp:yyyy}/month=!{timestamp:MM}/day=!{timestamp:dd}/hour=!{timestamp:HH}/"
 
   }

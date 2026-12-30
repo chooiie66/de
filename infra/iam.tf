@@ -89,7 +89,7 @@ resource "aws_iam_role_policy" "firehose" {
 # ecs task -> kinesis 로그 전송 role, policy, 추가 (쓰기 권한)
 # ecs-tasks 전체 권한을 가진 role
 resource "aws_iam_role" "ecs_task_kinesis" {
-  name   = "${var.project_name}-ecs_task_kinesis"
+  name               = "${var.project_name}-ecs_task_kinesis"
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
 }
 

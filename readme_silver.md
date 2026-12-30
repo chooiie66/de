@@ -125,3 +125,26 @@ flink.tf            # flink 애플리케이션 구성   8
 [*]flink-iam.tf        # flink 권한, 역할(= flink,firehose, kinesis) 역할 9. 추가/수정
 flink-log.tf        # flink cloudwatch 로그 관리
 ```
+
+# flink 앱 구성
+```
+flink/
+L app
+    L main.py           # 엔트리포인트 (실행 메인), 브론즈 레이어 kinesis 읽기
+    L transform.py      # 데이터 클리닝, 약간의 전처리, 오류데이터 분류 -> 실버 kinesis/rejected kinesis 전송
+                        # 거의 지연 없이 실시간 전처리하여 전송
+L target                # 빌드 후(스크립트 제공) 앱을 묶어서 zip으로 생성 => 업로드 됨
+    L *.zip             # flink로 업로드 됨
+L assembly
+    L assembly.xml      # flink 앱(zip) 성분 구성에 대한 정의
+L application_properties.json # 로컬 수행 시 input/output kinesis 설정 -> 인프라 구성 후 수정 대기
+L pom.xml               # 의존성 파일들을 다운로드가 필요하고 
+                        # 이에 대한 명세서 -> 이를 기반으로 다운로드 후 zip 패키징함 
+```
+
+## 빌드
+- 1차 빌드 구성, 인프라 구성 후 kinesis arn 변경 후 다시 빌드 수행
+- 사전 설치 프로그램 필요
+```
+# java, maven : java 기반 프로젝트의 라이브러리 의존성 관리, 컴파일, 테스트, 패키징 배포를 자동화하는 빌드 도구.
+```
